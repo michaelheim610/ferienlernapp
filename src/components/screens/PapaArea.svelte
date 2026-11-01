@@ -12,14 +12,19 @@
   import { playCorrect, playTry, playTap } from '../../lib/sound'
 
   // PIN-Gate
-  let mode: 'locked' | 'setpin' | 'open' = hasPapaPin() ? 'locked' : 'setpin'
+  let mode: 'locked' | 'setpin' | 'reset' | 'open' = hasPapaPin() ? 'locked' : 'setpin'
   let entered = ''
   let wrong = false
+
+  // Erwachsenen-Check zum Zuruecksetzen des PINs
+  let qa = 0
+  let qb = 0
 
   function onKey(e: CustomEvent<string>) {
     if (e.detail === 'del') entered = entered.slice(0, -1)
     else if (entered.length < 4) entered += e.detail
     wrong = false
+    if (mode === 'reset') return // Bestaetigung ueber Button
     if (entered.length === 4) {
       if (mode === 'setpin') {
         setPapaPin(entered)
@@ -37,6 +42,38 @@
         }, 600)
       }
     }
+  }
+
+  function startReset() {
+    qa = 100 + Math.floor(Math.random() * 800)
+    qb = 100 + Math.floor(Math.random() * 800)
+    entered = ''
+    wrong = false
+    mode = 'reset'
+    playTap()
+  }
+
+  function confirmReset() {
+    if (Number(entered) === qa + qb) {
+      playCorrect()
+      entered = ''
+      wrong = false
+      mode = 'setpin' // neuen PIN festlegen
+    } else {
+      wrong = true
+      playTry()
+      setTimeout(() => {
+        entered = ''
+        wrong = false
+      }, 800)
+    }
+  }
+
+  function cancelReset() {
+    entered = ''
+    wrong = false
+    mode = 'locked'
+    playTap()
   }
 
   // Editor-Zeilen (Arbeitskopie)
@@ -106,7 +143,17 @@
     <span class="spacer"></span>
   </div>
 
-  {#if mode !== 'open'}
+  {#if mode === 'reset'}
+    <div class="gate card">
+      <span class="lock">🧐</span>
+      <p class="g-text">Kurzer <b>Erwachsenen-Check</b>, bevor der PIN zurückgesetzt wird:<br />Wie viel ist <b>{qa} + {qb}</b>?</p>
+      <div class="answerbox" class:shake={wrong}>{entered || '…'}</div>
+      {#if wrong}<p class="g-err">Nicht ganz – versuch's nochmal 🙂</p>{/if}
+      <NumberPad on:key={onKey} />
+      <button class="btn big green" on:click={confirmReset}>Bestätigen</button>
+      <button class="btn ghost" on:click={cancelReset}>Abbrechen</button>
+    </div>
+  {:else if mode !== 'open'}
     <div class="gate card">
       <span class="lock">🔒</span>
       {#if mode === 'setpin'}
@@ -121,6 +168,9 @@
       </div>
       {#if wrong}<p class="g-err">Falscher PIN – nochmal 🙃</p>{/if}
       <NumberPad on:key={onKey} />
+      {#if mode === 'locked'}
+        <button class="linkbtn" on:click={startReset}>PIN vergessen?</button>
+      {/if}
     </div>
   {:else}
     <div class="intro card">
@@ -185,6 +235,32 @@
   }
   .pin-box.filled { border-color: var(--green-dark); background: #eafff2; }
   .pin-box.bad { border-color: var(--red); background: #fff0f0; }
+
+  .answerbox {
+    min-width: 140px;
+    min-height: 54px;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--ink);
+    border: 3px solid var(--violet);
+    border-radius: 14px;
+    background: #fff;
+  }
+  .answerbox.shake { animation: shake 0.4s; border-color: var(--red); }
+
+  .linkbtn {
+    background: none;
+    box-shadow: none;
+    color: var(--violet-dark);
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    padding: 6px 10px;
+  }
 
   .intro {
     background: var(--card);
