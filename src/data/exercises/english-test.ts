@@ -1,4 +1,5 @@
 import type { Topic } from '../../lib/types'
+import { scene, SKIN } from '../../lib/pictures'
 
 // ----------------------------------------------------------------------------
 // ENGLISH - Lernpfad fuer den Englisch-Test (Buchseiten 4-14).
@@ -561,15 +562,43 @@ export const englishTestTopics: Topic[] = [
       {
         id: 'etest-6-b',
         type: 'choice',
-        instruction: 'Read and tick: Schau die Farbe an! Stimmt der Satz – true or false?',
+        instruction: 'Read and tick: Schau dir das Bild genau an! Stimmt der Satz – true or false?',
         questions: [
-          { id: 'q1', text: 'The teacher has got a white table. {}', swatch: C.white, options: ['true', 'false'], answer: 'true' },
-          { id: 'q2', text: 'Tom has got yellow glue. {}', swatch: C.blue, options: ['true', 'false'], answer: 'false' },
-          { id: 'q3', text: 'Mia has got a red sharpener. {}', swatch: C.red, options: ['true', 'false'], answer: 'true' },
-          { id: 'q4', text: 'Emma has got a purple chair. {}', swatch: C.red, options: ['true', 'false'], answer: 'false' },
-          { id: 'q5', text: 'Finn has got a green ruler. {}', swatch: C.green, options: ['true', 'false'], answer: 'true' },
-          { id: 'q6', text: 'Funny has got a red schoolbag. {}', swatch: C.red, options: ['true', 'false'], answer: 'true' },
-          { id: 'q7', text: 'Lisa has got a black pencil case. {}', swatch: C.pink, options: ['true', 'false'], answer: 'false' }
+          {
+            id: 'q1', text: 'The teacher has got a white table. {}', options: ['true', 'false'], answer: 'true',
+            pic: scene({ skin: SKIN.light, hair: '#5a2d14', style: 'bun', glasses: true, shirt: C.red }, 'table', C.white),
+            explain: 'Der Tisch ist weiß.'
+          },
+          {
+            id: 'q2', text: 'Tom has got yellow glue. {}', options: ['true', 'false'], answer: 'false',
+            pic: scene({ skin: SKIN.light, hair: '#e0a040', style: 'short', glasses: true, shirt: '#f0f0f0' }, 'glue', '#2f5bb7'),
+            explain: 'Der Kleber ist blau – nicht gelb!'
+          },
+          {
+            id: 'q3', text: 'Mia has got a red sharpener. {}', options: ['true', 'false'], answer: 'true',
+            pic: scene({ skin: SKIN.dark, hair: '#1d120c', style: 'curly', shirt: C.orange }, 'sharpener', C.red),
+            explain: 'Der Anspitzer ist rot.'
+          },
+          {
+            id: 'q4', text: 'Emma has got a purple chair. {}', options: ['true', 'false'], answer: 'false',
+            pic: scene({ skin: SKIN.light, hair: '#e8b04a', style: 'pigtails', shirt: C.pink }, 'chair', C.red),
+            explain: 'Der Stuhl ist rot – nicht lila!'
+          },
+          {
+            id: 'q5', text: 'Finn has got a green ruler. {}', options: ['true', 'false'], answer: 'true',
+            pic: scene({ skin: SKIN.light, hair: '#8a4b22', style: 'short', cap: C.red, shirt: C.yellow }, 'ruler', C.green),
+            explain: 'Das Lineal ist grün.'
+          },
+          {
+            id: 'q6', text: 'Funny has got a green and yellow pencil case. {}', options: ['true', 'false'], answer: 'true',
+            pic: scene({ skin: '#ff8a3d', hair: '#ff6a1a', style: 'curly', shirt: '#ff8a3d' }, 'pencilcase', C.green, C.yellow),
+            explain: 'Das Mäppchen ist grün und gelb.'
+          },
+          {
+            id: 'q7', text: 'Lisa has got a blue schoolbag. {}', options: ['true', 'false'], answer: 'false',
+            pic: scene({ skin: SKIN.light, hair: '#7a4a24', style: 'pigtails', shirt: C.purple }, 'schoolbag', C.red),
+            explain: 'Die Schultasche ist rot – nicht blau!'
+          }
         ]
       },
       {

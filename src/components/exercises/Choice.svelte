@@ -10,6 +10,7 @@
   let chosen: Record<string, string> = {}
   let correct: Record<string, boolean> = {}
   let wrongPick: Record<string, string> = {}
+  let missed: Record<string, boolean> = {} // einmal falsch getippt -> Hinweis bleibt stehen
 
   // Antwort-Optionen je Frage einmalig mischen (frische Reihenfolge pro Aufgabe).
   function shuffle<T>(arr: T[]): T[] {
@@ -38,6 +39,8 @@
     } else {
       wrongPick[qid] = opt
       wrongPick = wrongPick
+      missed[qid] = true
+      missed = missed
       playTry()
       setTimeout(() => {
         wrongPick[qid] = ''
@@ -52,6 +55,7 @@
     {@const parts = splitTemplate(q.text)}
     <div class="q" class:done={correct[q.id]}>
       {#if q.swatch}<span class="swatch big" style="background:{q.swatch}"></span>{/if}
+      {#if q.pic}<div class="pic">{@html q.pic}</div>{/if}
       <div class="sentence">
         {#each parts as part, i}
           <span>{part}</span>
@@ -71,6 +75,8 @@
           >{opt}</button>
         {/each}
       </div>
+      {#if q.explain && correct[q.id]}<div class="explain">👍 {q.explain}</div>{/if}
+      {#if q.pic && missed[q.id] && !correct[q.id]}<div class="explain soft">Schau nochmal genau aufs Bild!</div>{/if}
     </div>
   {/each}
 </div>
@@ -87,6 +93,10 @@
     gap: 12px;
   }
   .q.done { background: #eafff2; }
+  .pic { width: 100%; max-width: 260px; align-self: center; }
+  .pic :global(svg) { display: block; width: 100%; height: auto; background: #f3efe2; border-radius: 14px; }
+  .explain { font-weight: 800; color: var(--green-dark); font-size: 1.05rem; }
+  .explain.soft { color: var(--ink-soft); }
   .sentence { font-size: 1.3rem; font-weight: 800; color: var(--ink); }
   .slot { color: var(--violet-dark); }
   .opts { display: flex; gap: 10px; flex-wrap: wrap; }

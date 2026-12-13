@@ -67,7 +67,15 @@ export interface FillTextExercise extends Base {
 }
 
 /* Auswahl (z.B. Satzzeichen, Artikel). */
-export interface ChoiceQuestion { id: string; text: string; options: string[]; answer: string; swatch?: string }
+export interface ChoiceQuestion {
+  id: string
+  text: string
+  options: string[]
+  answer: string
+  swatch?: string
+  pic?: string // selbst gezeichnetes Bild (SVG-Markup aus lib/pictures.ts)
+  explain?: string // kurze Erklaerung, die nach der richtigen Antwort erscheint
+}
 export interface ChoiceExercise extends Base {
   type: 'choice'
   questions: ChoiceQuestion[]
