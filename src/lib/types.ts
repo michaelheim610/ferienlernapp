@@ -10,6 +10,8 @@ export interface Topic {
   title: string
   subtitle: string
   emoji: string
+  /** Optional: gehoert zu einem Lernpfad (z. B. Test-Vorbereitung), wird oben gruppiert angezeigt. */
+  path?: string
   exercises: Exercise[]
 }
 
