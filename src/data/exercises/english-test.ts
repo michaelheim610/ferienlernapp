@@ -36,6 +36,11 @@ function dots(n: number): string {
   return parts.join(' ')
 }
 
+// Schreib-Hilfe: zeigt hinter dem Feld, wie viele Buchstaben das Wort hat.
+function letters(word: string): string {
+  return `{}  (${word.replace(/\s/g, '').length} Buchstaben)`
+}
+
 export const englishTestTopics: Topic[] = [
   // --------------------------------------------------------------------------
   // Station 1 - Buch S. 4: Numbers 1-12
@@ -1027,13 +1032,127 @@ export const englishTestTopics: Topic[] = [
   },
 
   // --------------------------------------------------------------------------
+  // Station 10 - Schreib-Training: alle Woerter der Seiten 4-14 selbst schreiben
+  // --------------------------------------------------------------------------
+  {
+    id: 'etest-11',
+    subject: 'english',
+    path: PATH,
+    index: 10,
+    title: 'Schreib-Training',
+    subtitle: 'Alle Wörter selbst schreiben – Buchstabe für Buchstabe',
+    emoji: '✍️',
+    exercises: [
+      {
+        id: 'etest-11-a',
+        type: 'fillText',
+        instruction: 'Write: Schreibe die Zahl als englisches Wort!',
+        problems: [
+          { id: 'p1', text: '3 → ' + letters('three'), answer: 'three' },
+          { id: 'p2', text: '8 → ' + letters('eight'), answer: 'eight' },
+          { id: 'p3', text: '11 → ' + letters('eleven'), answer: 'eleven' },
+          { id: 'p4', text: '12 → ' + letters('twelve'), answer: 'twelve' },
+          { id: 'p5', text: '13 → ' + letters('thirteen'), answer: 'thirteen' },
+          { id: 'p6', text: '15 → ' + letters('fifteen'), answer: 'fifteen' },
+          { id: 'p7', text: '18 → ' + letters('eighteen'), answer: 'eighteen' },
+          { id: 'p8', text: '20 → ' + letters('twenty'), answer: 'twenty' }
+        ]
+      },
+      {
+        id: 'etest-11-b',
+        type: 'fillText',
+        instruction: 'Write: Welche Farbe ist das?',
+        problems: [
+          { id: 'p1', swatch: C.green, text: letters('green'), answer: 'green' },
+          { id: 'p2', swatch: C.brown, text: letters('brown'), answer: 'brown' },
+          { id: 'p3', swatch: C.grey, text: letters('grey'), answer: ['grey', 'gray'] },
+          { id: 'p4', swatch: C.purple, text: letters('purple'), answer: 'purple' },
+          { id: 'p5', swatch: C.yellow, text: letters('yellow'), answer: 'yellow' },
+          { id: 'p6', swatch: C.orange, text: letters('orange'), answer: 'orange' },
+          { id: 'p7', swatch: C.white, text: letters('white'), answer: 'white' },
+          { id: 'p8', swatch: C.black, text: letters('black'), answer: 'black' }
+        ]
+      },
+      {
+        id: 'etest-11-c',
+        type: 'fillText',
+        instruction: 'Write: Wie heißt das Schulding auf Englisch?',
+        problems: [
+          { id: 'p1', text: '✏️ ' + letters('pencil'), answer: 'pencil' },
+          { id: 'p2', text: '✂️ ' + letters('scissors'), answer: 'scissors' },
+          { id: 'p3', text: '📏 ' + letters('ruler'), answer: 'ruler' },
+          { id: 'p4', text: '📕 ' + letters('book'), answer: 'book' },
+          { id: 'p5', text: '🪑 ' + letters('chair'), answer: 'chair' },
+          { id: 'p6', text: '🏫 ' + letters('school'), answer: 'school' },
+          { id: 'p7', text: '🎒 ' + letters('schoolbag'), answer: ['schoolbag', 'school bag'] },
+          { id: 'p8', text: '📁 ' + letters('folder'), answer: 'folder' }
+        ]
+      },
+      {
+        id: 'etest-11-d',
+        type: 'fillText',
+        instruction: 'Write: Auch diese Schulsachen!',
+        problems: [
+          { id: 'p1', pic: scene({ skin: SKIN.light, hair: '#5a2d14', style: 'bun', glasses: true, shirt: C.red }, 'table', C.white), text: letters('table'), answer: 'table' },
+          { id: 'p2', pic: scene({ skin: SKIN.light, hair: '#e0a040', style: 'short', glasses: true, shirt: '#f0f0f0' }, 'glue', '#2f5bb7'), text: letters('glue'), answer: 'glue' },
+          { id: 'p3', pic: scene({ skin: SKIN.dark, hair: '#1d120c', style: 'curly', shirt: C.orange }, 'sharpener', C.red), text: letters('sharpener'), answer: 'sharpener' },
+          { id: 'p4', pic: scene({ skin: '#ff8a3d', hair: '#ff6a1a', style: 'curly', shirt: '#ff8a3d' }, 'pencilcase', C.green, C.yellow), text: letters('pencil case'), answer: ['pencil case', 'pencilcase'] }
+        ]
+      },
+      {
+        id: 'etest-11-e',
+        type: 'fillText',
+        instruction: 'Write: Worauf zeigt der Pfeil? Schreibe das Wort!',
+        problems: [
+          { id: 'p1', pic: bodyPic('head'), text: letters('head'), answer: 'head' },
+          { id: 'p2', pic: bodyPic('ear'), text: letters('ear'), answer: 'ear' },
+          { id: 'p3', pic: bodyPic('arm'), text: letters('arm'), answer: 'arm' },
+          { id: 'p4', pic: bodyPic('hand'), text: letters('hand'), answer: 'hand' },
+          { id: 'p5', pic: bodyPic('leg'), text: letters('leg'), answer: 'leg' },
+          { id: 'p6', pic: bodyPic('foot'), text: letters('foot'), answer: 'foot' },
+          { id: 'p7', pic: bodyPic('nose'), text: letters('nose'), answer: 'nose' },
+          { id: 'p8', pic: bodyPic('tooth'), text: letters('tooth'), answer: 'tooth' }
+        ]
+      },
+      {
+        id: 'etest-11-f',
+        type: 'fillText',
+        instruction: 'Write: Wie ist das Wetter?',
+        problems: [
+          { id: 'p1', pic: weatherPic(['sunny']), text: 'It’s ' + letters('sunny'), answer: 'sunny' },
+          { id: 'p2', pic: weatherPic(['rainy']), text: 'It’s ' + letters('rainy'), answer: 'rainy' },
+          { id: 'p3', pic: weatherPic(['snowy']), text: 'It’s ' + letters('snowy'), answer: 'snowy' },
+          { id: 'p4', pic: weatherPic(['foggy']), text: 'It’s ' + letters('foggy'), answer: 'foggy' },
+          { id: 'p5', pic: weatherPic(['stormy']), text: 'It’s ' + letters('stormy'), answer: 'stormy' },
+          { id: 'p6', pic: weatherPic(['cold']), text: 'It’s ' + letters('cold'), answer: 'cold' }
+        ]
+      },
+      {
+        id: 'etest-11-g',
+        type: 'fillText',
+        instruction: 'Profi – Sätze aus dem Buch: Schreibe das fehlende Wort (ohne Hilfe)!',
+        problems: [
+          { id: 'p1', text: '🧁 The muffin is {}.', swatch: C.brown, answer: 'brown' },
+          { id: 'p2', text: '🔴🔴🔴🔴🔴🔴🔴 There are {} red balls.', answer: 'seven' },
+          { id: 'p3', text: 'Number {} is yellow. (13)', answer: 'thirteen' },
+          { id: 'p4', text: 'Mia has got a red {}. (Anspitzer)', answer: 'sharpener' },
+          { id: 'p5', pic: monsterPic({ ears: 3, arms: 2, legs: 4, color: '#f5f5f5' }), text: 'The monster has got three {}.', answer: 'ears' },
+          { id: 'p6', pic: monsterPic({ teeth: 2, arms: 2, fingers: 3, legs: 0, color: '#7ec8ff' }), text: 'The monster has got two {}.', answer: 'teeth' },
+          { id: 'p7', pic: weatherPic(['sunny', 'windy', 'warm']), text: 'It’s sunny, windy and {}.', answer: 'warm' },
+          { id: 'p8', text: 'What’s the {} like today? 🌦️', answer: 'weather' }
+        ]
+      }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
   // Station 10 - Generalprobe: alles gemischt
   // --------------------------------------------------------------------------
   {
     id: 'etest-10',
     subject: 'english',
     path: PATH,
-    index: 10,
+    index: 11,
     title: 'Generalprobe',
     subtitle: 'Alles gemischt – wie im Test!',
     emoji: '🏆',
