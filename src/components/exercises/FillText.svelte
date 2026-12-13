@@ -43,11 +43,13 @@
               autocorrect="off"
               spellcheck="false"
               class:ok={correct[p.id]}
+              class:gap={!!p.width}
+              style={p.width ? `width:${p.width}px;min-width:${p.width}px` : ''}
               disabled={correct[p.id]}
               value={correct[p.id] ? (Array.isArray(p.answer) ? p.answer[0] : p.answer) : (values[p.id] ?? '')}
               on:input={(e) => onInput(p.id, e)}
             />
-            {#if correct[p.id]}<span class="tick">✓</span>{/if}
+            {#if correct[p.id] && !p.width}<span class="tick">✓</span>{/if}
           </span>
         {/if}
       {/each}
@@ -91,5 +93,8 @@
   }
   input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.35); }
   input.ok { border-color: var(--green-dark); background: #eafff2; }
+  /* Luecken-Feld mitten im Wort: schmal, Buchstaben zentriert */
+  input.gap { padding: 8px 6px; text-align: center; letter-spacing: 2px; }
+  .prob:has(input.gap) { gap: 2px; }
   .tick { position: absolute; right: 10px; color: var(--green-dark); font-size: 1.3rem; font-weight: 900; }
 </style>

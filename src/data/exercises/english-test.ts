@@ -1173,6 +1173,36 @@ export const englishTestTopics: Topic[] = [
         ]
       },
       {
+        id: 'etest-10-e',
+        type: 'fillText',
+        instruction: 'Lückenwörter: Welche Buchstaben fehlen? Tippe nur die fehlenden!',
+        problems: [
+          { id: 'p1', swatch: C.green, text: 'gr{}n', answer: 'ee', width: 64 },
+          { id: 'p2', swatch: C.yellow, text: 'y{}llow', answer: 'e', width: 46 },
+          { id: 'p3', swatch: C.purple, text: 'pur{}le', answer: 'p', width: 46 },
+          { id: 'p4', text: '13 → th{}teen', answer: 'ir', width: 64 },
+          { id: 'p5', text: '12 → tw{}lve', answer: 'e', width: 46 },
+          { id: 'p6', text: '✂️ sciss{}rs', answer: 'o', width: 46 },
+          { id: 'p7', text: '📏 r{}ler', answer: 'u', width: 46 },
+          { id: 'p8', pic: bodyPic('tummy'), text: 't{}my', answer: 'um', width: 64 }
+        ]
+      },
+      {
+        id: 'etest-10-f',
+        type: 'fillText',
+        instruction: 'Lückenwörter – Runde 2: Jetzt fehlen mehr Buchstaben!',
+        problems: [
+          { id: 'p1', swatch: C.brown, text: 'br{}', answer: 'own', width: 80 },
+          { id: 'p2', text: '18 → {}ghteen', answer: 'ei', width: 64 },
+          { id: 'p3', text: '15 → fi{}een', answer: 'ft', width: 64 },
+          { id: 'p4', pic: bodyPic('shoulder'), text: 'sh{}der', answer: 'oul', width: 80 },
+          { id: 'p5', pic: weatherPic(['cloudy']), text: 'cl{}dy', answer: 'ou', width: 64 },
+          { id: 'p6', pic: weatherPic(['sunny', 'windy', 'warm']), text: 'It’s sunny, w{} and warm.', answer: 'indy', width: 90 },
+          { id: 'p7', text: 'What’s the w{}ther like today?', answer: 'ea', width: 64 },
+          { id: 'p8', pic: scene({ skin: SKIN.dark, hair: '#1d120c', style: 'curly', shirt: C.orange }, 'sharpener', C.red), text: 'sharp{}er', answer: 'en', width: 64 }
+        ]
+      },
+      {
         id: 'etest-10-b',
         type: 'fillText',
         instruction: 'Write: Zahlen und Farben',
@@ -1209,6 +1239,19 @@ export const englishTestTopics: Topic[] = [
           { id: 'p4', text: '⛈️🥶 It’s stormy and {}.', answer: 'cold' },
           { id: 'p5', text: 'I have got a red {}. 🎒', answer: ['schoolbag', 'school bag'] },
           { id: 'p6', text: 'My favourite {} is purple. 💜', answer: 'colour' }
+        ]
+      },
+      {
+        id: 'etest-10-g',
+        type: 'fillText',
+        instruction: 'Profi: Schreibe das ganze Wort!',
+        problems: [
+          { id: 'p1', pic: bodyPic('knee'), text: '{}', answer: 'knee' },
+          { id: 'p2', pic: bodyPic('toe'), text: '{}', answer: 'toe' },
+          { id: 'p3', pic: weatherPic(['frosty']), text: 'It’s {}.', answer: 'frosty' },
+          { id: 'p4', swatch: C.pink, text: '{}', answer: 'pink' },
+          { id: 'p5', text: '19 → {}', answer: 'nineteen' },
+          { id: 'p6', text: '🗄️ Regal → {}', answer: 'shelf' }
         ]
       }
     ]
