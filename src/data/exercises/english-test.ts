@@ -544,27 +544,6 @@ export const englishTestTopics: Topic[] = [
     emoji: '✅',
     exercises: [
       {
-        id: 'etest-6-a',
-        type: 'connect',
-        instruction: 'Neue Wörter: Verbinde Deutsch und Englisch!',
-        left: [
-          { id: 'l1', group: 'sharpener', label: 'Anspitzer' },
-          { id: 'l2', group: 'pencilcase', label: 'Federmäppchen' },
-          { id: 'l3', group: 'schoolbag', label: '🎒 Schultasche' },
-          { id: 'l4', group: 'teacher', label: '👩‍🏫 Lehrerin' },
-          { id: 'l5', group: 'true', label: '✅ richtig' },
-          { id: 'l6', group: 'false', label: '❌ falsch' }
-        ],
-        right: [
-          { id: 'r1', group: 'sharpener', label: 'sharpener' },
-          { id: 'r2', group: 'pencilcase', label: 'pencil case' },
-          { id: 'r3', group: 'schoolbag', label: 'schoolbag' },
-          { id: 'r4', group: 'teacher', label: 'teacher' },
-          { id: 'r5', group: 'true', label: 'true' },
-          { id: 'r6', group: 'false', label: 'false' }
-        ]
-      },
-      {
         id: 'etest-6-b',
         type: 'choice',
         instruction: 'Read and tick: Schau dir das Bild genau an! Stimmt der Satz – true or false?',
@@ -604,6 +583,27 @@ export const englishTestTopics: Topic[] = [
             pic: scene({ skin: SKIN.light, hair: '#7a4a24', style: 'pigtails', shirt: C.purple }, 'schoolbag', C.red),
             explain: 'Die Schultasche ist rot – nicht blau!'
           }
+        ]
+      },
+      {
+        id: 'etest-6-a',
+        type: 'connect',
+        instruction: 'Neue Wörter: Verbinde Deutsch und Englisch!',
+        left: [
+          { id: 'l1', group: 'sharpener', label: 'Anspitzer' },
+          { id: 'l2', group: 'pencilcase', label: 'Federmäppchen' },
+          { id: 'l3', group: 'schoolbag', label: '🎒 Schultasche' },
+          { id: 'l4', group: 'teacher', label: '👩‍🏫 Lehrerin' },
+          { id: 'l5', group: 'true', label: '✅ richtig' },
+          { id: 'l6', group: 'false', label: '❌ falsch' }
+        ],
+        right: [
+          { id: 'r1', group: 'sharpener', label: 'sharpener' },
+          { id: 'r2', group: 'pencilcase', label: 'pencil case' },
+          { id: 'r3', group: 'schoolbag', label: 'schoolbag' },
+          { id: 'r4', group: 'teacher', label: 'teacher' },
+          { id: 'r5', group: 'true', label: 'true' },
+          { id: 'r6', group: 'false', label: 'false' }
         ]
       },
       {
@@ -656,6 +656,21 @@ export const englishTestTopics: Topic[] = [
     subtitle: 'Buch S. 12 · hand, leg, tummy … (15 Wörter)',
     emoji: '🧍',
     exercises: [
+      {
+        id: 'etest-7-d',
+        type: 'choice',
+        instruction: 'Read and number: Worauf zeigt der rote Pfeil?',
+        questions: [
+          { id: 'q1', text: 'This is the {}.', pic: bodyPic('leg'), options: ['leg', 'arm', 'knee'], answer: 'leg' },
+          { id: 'q2', text: 'This is the {}.', pic: bodyPic('ear'), options: ['eye', 'ear', 'nose'], answer: 'ear' },
+          { id: 'q3', text: 'This is the {}.', pic: bodyPic('hand'), options: ['hand', 'head', 'foot'], answer: 'hand' },
+          { id: 'q4', text: 'This is the {}.', pic: bodyPic('knee'), options: ['knee', 'nose', 'toe'], answer: 'knee' },
+          { id: 'q5', text: 'This is the {}.', pic: bodyPic('tummy'), options: ['tooth', 'tummy', 'toe'], answer: 'tummy' },
+          { id: 'q6', text: 'This is the {}.', pic: bodyPic('shoulder'), options: ['shoulder', 'finger', 'arm'], answer: 'shoulder' },
+          { id: 'q7', text: 'This is the {}.', pic: bodyPic('toe'), options: ['tooth', 'toe', 'finger'], answer: 'toe' },
+          { id: 'q8', text: 'This is the {}.', pic: bodyPic('foot'), options: ['foot', 'finger', 'leg'], answer: 'foot' }
+        ]
+      },
       {
         id: 'etest-7-a',
         type: 'connect',
@@ -711,21 +726,6 @@ export const englishTestTopics: Topic[] = [
           { id: 'r3', group: 'shoulder', label: 'shoulder' },
           { id: 'r4', group: 'toe', label: 'toe' },
           { id: 'r5', group: 'mouth', label: 'mouth' }
-        ]
-      },
-      {
-        id: 'etest-7-d',
-        type: 'choice',
-        instruction: 'Read and number: Worauf zeigt der rote Pfeil?',
-        questions: [
-          { id: 'q1', text: 'This is the {}.', pic: bodyPic('leg'), options: ['leg', 'arm', 'knee'], answer: 'leg' },
-          { id: 'q2', text: 'This is the {}.', pic: bodyPic('ear'), options: ['eye', 'ear', 'nose'], answer: 'ear' },
-          { id: 'q3', text: 'This is the {}.', pic: bodyPic('hand'), options: ['hand', 'head', 'foot'], answer: 'hand' },
-          { id: 'q4', text: 'This is the {}.', pic: bodyPic('knee'), options: ['knee', 'nose', 'toe'], answer: 'knee' },
-          { id: 'q5', text: 'This is the {}.', pic: bodyPic('tummy'), options: ['tooth', 'tummy', 'toe'], answer: 'tummy' },
-          { id: 'q6', text: 'This is the {}.', pic: bodyPic('shoulder'), options: ['shoulder', 'finger', 'arm'], answer: 'shoulder' },
-          { id: 'q7', text: 'This is the {}.', pic: bodyPic('toe'), options: ['tooth', 'toe', 'finger'], answer: 'toe' },
-          { id: 'q8', text: 'This is the {}.', pic: bodyPic('foot'), options: ['foot', 'finger', 'leg'], answer: 'foot' }
         ]
       },
       {
@@ -800,6 +800,19 @@ export const englishTestTopics: Topic[] = [
     emoji: '👾',
     exercises: [
       {
+        id: 'etest-8-f',
+        type: 'choice',
+        instruction: 'Look and count: Wie viele hat das Monster?',
+        questions: [
+          { id: 'q1', text: 'The monster has got {} ears.', pic: monsterPic({ ears: 3, arms: 2, legs: 4, color: '#f5f5f5' }), options: ['two', 'three', 'four'], answer: 'three' },
+          { id: 'q2', text: 'The monster has got {} legs.', pic: monsterPic({ ears: 3, arms: 2, legs: 4, color: '#f5f5f5' }), options: ['four', 'fourteen', 'five'], answer: 'four' },
+          { id: 'q3', text: 'The monster has got {} eyes.', pic: monsterPic({ eyes: 5, ears: 1, teeth: 4, legs: 3, color: '#c39bff' }), options: ['five', 'four', 'nine'], answer: 'five' },
+          { id: 'q4', text: 'The monster has got {} teeth.', pic: monsterPic({ eyes: 5, ears: 1, teeth: 4, legs: 3, color: '#c39bff' }), options: ['three', 'four', 'two'], answer: 'four' },
+          { id: 'q5', text: 'The monster has got {} arms.', pic: monsterPic({ eyes: 2, legs: 2, arms: 4, color: '#ffd23f' }), options: ['two', 'six', 'four'], answer: 'four' },
+          { id: 'q6', text: 'The monster has got {} legs.', pic: monsterPic({ teeth: 2, arms: 2, fingers: 3, legs: 0, color: '#7ec8ff' }), options: ['no', 'one', 'two'], answer: 'no' }
+        ]
+      },
+      {
         id: 'etest-8-a',
         type: 'connect',
         instruction: 'Eins oder viele? Verbinde!',
@@ -818,19 +831,6 @@ export const englishTestTopics: Topic[] = [
           { id: 'r4', group: 'hands', label: 'two hands' },
           { id: 'r5', group: 'nose', label: 'one nose' },
           { id: 'r6', group: 'feet', label: 'two feet' }
-        ]
-      },
-      {
-        id: 'etest-8-f',
-        type: 'choice',
-        instruction: 'Look and count: Wie viele hat das Monster?',
-        questions: [
-          { id: 'q1', text: 'The monster has got {} ears.', pic: monsterPic({ ears: 3, arms: 2, legs: 4, color: '#f5f5f5' }), options: ['two', 'three', 'four'], answer: 'three' },
-          { id: 'q2', text: 'The monster has got {} legs.', pic: monsterPic({ ears: 3, arms: 2, legs: 4, color: '#f5f5f5' }), options: ['four', 'fourteen', 'five'], answer: 'four' },
-          { id: 'q3', text: 'The monster has got {} eyes.', pic: monsterPic({ eyes: 5, ears: 1, teeth: 4, legs: 3, color: '#c39bff' }), options: ['five', 'four', 'nine'], answer: 'five' },
-          { id: 'q4', text: 'The monster has got {} teeth.', pic: monsterPic({ eyes: 5, ears: 1, teeth: 4, legs: 3, color: '#c39bff' }), options: ['three', 'four', 'two'], answer: 'four' },
-          { id: 'q5', text: 'The monster has got {} arms.', pic: monsterPic({ eyes: 2, legs: 2, arms: 4, color: '#ffd23f' }), options: ['two', 'six', 'four'], answer: 'four' },
-          { id: 'q6', text: 'The monster has got {} legs.', pic: monsterPic({ teeth: 2, arms: 2, fingers: 3, legs: 0, color: '#7ec8ff' }), options: ['no', 'one', 'two'], answer: 'no' }
         ]
       },
       {
@@ -909,6 +909,20 @@ export const englishTestTopics: Topic[] = [
     emoji: '🌦️',
     exercises: [
       {
+        id: 'etest-9-d',
+        type: 'choice',
+        instruction: 'What’s the weather like today? Schau aufs Bild!',
+        questions: [
+          { id: 'q1', text: 'Today it’s {}.', pic: weatherPic(['sunny']), options: ['sunny', 'snowy', 'stormy'], answer: 'sunny' },
+          { id: 'q2', text: 'Today it’s {}.', pic: weatherPic(['foggy']), options: ['frosty', 'foggy', 'windy'], answer: 'foggy' },
+          { id: 'q3', text: 'Today it’s {}.', pic: weatherPic(['stormy']), options: ['stormy', 'sunny', 'warm'], answer: 'stormy' },
+          { id: 'q4', text: 'Today it’s {}.', pic: weatherPic(['cold']), options: ['hot', 'cold', 'cloudy'], answer: 'cold' },
+          { id: 'q5', text: 'Today it’s {}.', pic: weatherPic(['sunny', 'hot']), options: ['hot', 'cold', 'foggy'], answer: 'hot' },
+          { id: 'q6', text: 'Today it’s {}.', pic: weatherPic(['frosty']), options: ['frosty', 'rainy', 'sunny'], answer: 'frosty' },
+          { id: 'q7', text: 'Wie fragt man nach dem Wetter? {}', options: ['What’s the weather like today?', 'How old are you?', 'What’s your name?'], answer: 'What’s the weather like today?' }
+        ]
+      },
+      {
         id: 'etest-9-a',
         type: 'connect',
         instruction: 'Wetter-Wörter: Teil 1',
@@ -946,20 +960,6 @@ export const englishTestTopics: Topic[] = [
           { id: 'r3', group: 'hot', label: 'hot' },
           { id: 'r4', group: 'warm', label: 'warm' },
           { id: 'r5', group: 'cold', label: 'cold' }
-        ]
-      },
-      {
-        id: 'etest-9-d',
-        type: 'choice',
-        instruction: 'What’s the weather like today? Schau aufs Bild!',
-        questions: [
-          { id: 'q1', text: 'Today it’s {}.', pic: weatherPic(['sunny']), options: ['sunny', 'snowy', 'stormy'], answer: 'sunny' },
-          { id: 'q2', text: 'Today it’s {}.', pic: weatherPic(['foggy']), options: ['frosty', 'foggy', 'windy'], answer: 'foggy' },
-          { id: 'q3', text: 'Today it’s {}.', pic: weatherPic(['stormy']), options: ['stormy', 'sunny', 'warm'], answer: 'stormy' },
-          { id: 'q4', text: 'Today it’s {}.', pic: weatherPic(['cold']), options: ['hot', 'cold', 'cloudy'], answer: 'cold' },
-          { id: 'q5', text: 'Today it’s {}.', pic: weatherPic(['sunny', 'hot']), options: ['hot', 'cold', 'foggy'], answer: 'hot' },
-          { id: 'q6', text: 'Today it’s {}.', pic: weatherPic(['frosty']), options: ['frosty', 'rainy', 'sunny'], answer: 'frosty' },
-          { id: 'q7', text: 'Wie fragt man nach dem Wetter? {}', options: ['What’s the weather like today?', 'How old are you?', 'What’s your name?'], answer: 'What’s the weather like today?' }
         ]
       },
       {
