@@ -10,3 +10,7 @@ vite.config.d.ts
 # Quell-Arbeitsblatt des Lehrers (urheberrechtlich geschuetzt) - nicht veroeffentlichen
 20260802.pdf
 *.pdf
+
+# automatisch erzeugte Kopien der Vite-Konfiguration (haetten Vorrang vor vite.config.ts)
+vite.config.js
+vite.config.js.timestamp-*

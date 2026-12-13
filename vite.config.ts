@@ -11,7 +11,7 @@ export default defineConfig({
   plugins: [
     svelte(),
     VitePWA({
-      registerType: 'prompt',
+      registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/*.png'],
       manifest: {
         name: 'Startklar fuer die 3. Klasse',
@@ -31,7 +31,12 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,mp3}']
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,mp3}'],
+        // Neue Version sofort aktivieren (nicht erst nach Antippen des Hinweises),
+        // damit Updates zuverlaessig auf dem Handy ankommen.
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true
       }
     })
   ]
