@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: True or false mit Bildern</title>
+<style>
+  :root { --ink:#2a2350; --soft:#6b6390; --green:#3ddc84; --red:#ff5a5f; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #4b2fa8, #1e1550); min-height: 100vh; color: var(--ink);
+    padding: 20px 14px 40px;
+  }
+  h1 { color: #fff; text-align: center; font-size: 1.5rem; margin: 6px 0 8px; }
+  .instr {
+    color: #fff; background: rgba(255,255,255,.15); border-radius: 18px; text-align: center;
+    font-weight: 800; padding: 10px 14px; max-width: 560px; margin: 0 auto 16px;
+  }
+  .list { display: flex; flex-direction: column; gap: 14px; max-width: 560px; margin: 0 auto; }
+  .card {
+    background: #fff; border-radius: 20px; padding: 12px; display: grid;
+    grid-template-columns: 150px 1fr; gap: 12px; align-items: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18); transition: background .2s;
+  }
+  .card.ok { background: #eafff2; }
+  .pic { background: #f3efe2; border-radius: 14px; width: 150px; height: 110px; }
+  .txt { font-weight: 800; font-size: 1.1rem; line-height: 1.3; }
+  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  .btns button {
+    flex: 1; border: 0; border-radius: 14px; padding: 10px 0; font-size: 1.05rem; font-weight: 900;
+    background: #f1eefc; color: var(--ink); cursor: pointer;
+  }
+  .btns button.t { color: #1f9d55; }
+  .btns button.f { color: #d93a3f; }
+  .btns button.right { background: var(--green); color: #fff; }
+  .btns button.wrong { background: var(--red); color: #fff; animation: shake .35s; }
+  .hint { font-weight: 700; color: var(--soft); font-size: .9rem; margin-top: 6px; min-height: 1.1em; }
+  @keyframes shake { 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+  .note { color: #d9d2ff; text-align: center; font-weight: 600; max-width: 560px; margin: 18px auto 0; font-size: .9rem; }
+</style>
+</head>
+<body>
+  <h1>✅ True or false?</h1>
+  <div class="instr">Read and tick: Schau dir das Bild genau an! Stimmt der Satz?</div>
+  <div class="list" id="list"></div>
+  <p class="note">Mockup – eigene Zeichnungen im Stil der Buchseite 9. Tippe auf true oder false.</p>
+
+<script>
+// ---------- kleine Zeichen-Bausteine (SVG) ----------
+const SKIN = { light: '#f6d2b5', mid: '#e0a97e', dark: '#8a5a3c' }
+
+function kid({ x = 45, skin = SKIN.light, hair = '#6b3e1f', style = 'short', glasses = false, cap = null, shirt = '#ff7a59' }) {
+  let h = ''
+  // Koerper / Shirt
+  h += `<path d="M${x-26} 110 Q${x-24} 78 ${x} 76 Q${x+24} 78 ${x+26} 110 Z" fill="${shirt}"/>`
+  // Hals + Kopf
+  h += `<rect x="${x-6}" y="66" width="12" height="12" fill="${skin}"/>`
+  h += `<circle cx="${x}" cy="48" r="22" fill="${skin}"/>`
+  // Haare
+  if (style === 'short') h += `<path d="M${x-22} 46 Q${x-22} 22 ${x} 24 Q${x+22} 22 ${x+22} 46 Q${x+14} 32 ${x} 33 Q${x-14} 32 ${x-22} 46 Z" fill="${hair}"/>`
+  if (style === 'curly') h += [-18,-9,0,9,18].map(d => `<circle cx="${x+d}" cy="${30 + Math.abs(d)/3}" r="9" fill="${hair}"/>`).join('') + `<circle cx="${x-21}" cy="44" r="7" fill="${hair}"/><circle cx="${x+21}" cy="44" r="7" fill="${hair}"/>`
+  if (style === 'pigtails') h += `<path d="M${x-22} 46 Q${x-22} 22 ${x} 24 Q${x+22} 22 ${x+22} 46 Q${x+12} 30 ${x} 31 Q${x-12} 30 ${x-22} 46 Z" fill="${hair}"/><circle cx="${x-28}" cy="52" r="8" fill="${hair}"/><circle cx="${x+28}" cy="52" r="8" fill="${hair}"/>`
+  if (style === 'bun') h += `<circle cx="${x}" cy="20" r="9" fill="${hair}"/><path d="M${x-22} 50 Q${x-24} 22 ${x} 24 Q${x+24} 22 ${x+22} 50 Q${x+16} 32 ${x} 32 Q${x-16} 32 ${x-22} 50 Z" fill="${hair}"/>`
+  if (cap) h += `<path d="M${x-22} 40 Q${x} 14 ${x+22} 40 Z" fill="${cap}"/><rect x="${x-4}" y="36" width="32" height="6" rx="3" fill="${cap}"/>`
+  // Gesicht
+  h += `<circle cx="${x-8}" cy="50" r="2.6" fill="#2a2350"/><circle cx="${x+8}" cy="50" r="2.6" fill="#2a2350"/>`
+  h += `<path d="M${x-7} 59 Q${x} 65 ${x+7} 59" stroke="#2a2350" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+  h += `<circle cx="${x-14}" cy="57" r="3" fill="#ff9aa2" opacity=".6"/><circle cx="${x+14}" cy="57" r="3" fill="#ff9aa2" opacity=".6"/>`
+  if (glasses) h += `<g stroke="#2a2350" stroke-width="2" fill="none"><circle cx="${x-8}" cy="50" r="6"/><circle cx="${x+8}" cy="50" r="6"/><path d="M${x-2} 50 H${x+2}"/></g>`
+  return h
+}
+
+const OUT = '#2a2350'
+const obj = {
+  table: (c) => `<g stroke="${OUT}" stroke-width="2"><rect x="88" y="62" width="56" height="9" rx="2" fill="${c}"/><rect x="92" y="71" width="6" height="30" fill="${c}"/><rect x="134" y="71" width="6" height="30" fill="${c}"/></g>`,
+  glue: (c) => `<g stroke="${OUT}" stroke-width="2"><rect x="104" y="52" width="24" height="50" rx="4" fill="${c}"/><rect x="102" y="40" width="28" height="14" rx="4" fill="${OUT}"/><rect x="109" y="66" width="14" height="18" rx="2" fill="#fff"/></g><text x="116" y="79" font-size="7" font-weight="800" text-anchor="middle" fill="${OUT}">GLUE</text>`,
+  sharpener: (c) => `<g stroke="${OUT}" stroke-width="2"><rect x="96" y="60" width="40" height="34" rx="6" fill="${c}"/><circle cx="116" cy="77" r="7" fill="#444"/><rect x="128" y="64" width="6" height="12" fill="#c9c9c9"/></g>`,
+  chair: (c) => `<g stroke="${OUT}" stroke-width="2" fill="${c}"><rect x="96" y="34" width="8" height="66"/><rect x="132" y="34" width="8" height="66"/><rect x="96" y="34" width="44" height="18" rx="3"/><rect x="92" y="66" width="52" height="8" rx="2"/><rect x="96" y="74" width="6" height="26"/><rect x="134" y="74" width="6" height="26"/></g>`,
+  ruler: (c) => `<g transform="rotate(-18 116 82)"><rect x="80" y="74" width="74" height="16" rx="2" fill="${c}" stroke="${OUT}" stroke-width="2"/>${[0,1,2,3,4,5,6,7,8].map(i => `<path d="M${86+i*8} 74 v${i%2?5:8}" stroke="${OUT}" stroke-width="1.5"/>`).join('')}</g>`,
+  pencilcase: (c) => `<g stroke="${OUT}" stroke-width="2"><rect x="88" y="66" width="56" height="28" rx="12" fill="${c}"/><rect x="89" y="81" width="54" height="12" rx="6" fill="#fdd835" stroke="none"/><path d="M92 72 H140" stroke-dasharray="3 3"/><circle cx="141" cy="72" r="3" fill="#ddd"/></g>`,
+  schoolbag: (c) => `<g stroke="${OUT}" stroke-width="2"><path d="M104 46 Q116 34 128 46" fill="none" stroke-width="4"/><rect x="96" y="46" width="40" height="54" rx="10" fill="${c}"/><rect x="102" y="74" width="28" height="18" rx="5" fill="${c}" opacity=".85"/><rect x="113" y="74" width="6" height="6" fill="#ffd23f"/></g>`
+}
+
+function scene(k, o, color) {
+  return `<svg class="pic" viewBox="0 0 150 110" role="img">${kid(k)}${obj[o](color)}</svg>`
+}
+
+// ---------- die Aufgaben (wie Buch S. 9, plus 2 Extra) ----------
+const items = [
+  { text: 'The teacher has got a white table.', answer: 'true',
+    pic: scene({ skin: SKIN.light, hair: '#5a2d14', style: 'bun', glasses: true, shirt: '#e53935' }, 'table', '#ffffff') },
+  { text: 'Tom has got yellow glue.', answer: 'false', why: 'Der Kleber ist blau – nicht gelb!',
+    pic: scene({ skin: SKIN.light, hair: '#e0a040', style: 'short', glasses: true, shirt: '#f0f0f0' }, 'glue', '#2f5bb7') },
+  { text: 'Mia has got a red sharpener.', answer: 'true',
+    pic: scene({ skin: SKIN.dark, hair: '#1d120c', style: 'curly', shirt: '#fb8c00' }, 'sharpener', '#e53935') },
+  { text: 'Emma has got a purple chair.', answer: 'false', why: 'Der Stuhl ist rot – nicht lila!',
+    pic: scene({ skin: SKIN.light, hair: '#e8b04a', style: 'pigtails', shirt: '#ec407a' }, 'chair', '#e53935') },
+  { text: 'Finn has got a green ruler.', answer: 'true',
+    pic: scene({ skin: SKIN.light, hair: '#8a4b22', style: 'short', cap: '#e53935', shirt: '#fdd835' }, 'ruler', '#43a047') },
+  { text: 'Funny has got a green and yellow pencil case.', answer: 'true',
+    pic: scene({ skin: '#ff8a3d', hair: '#ff6a1a', style: 'curly', shirt: '#ff8a3d' }, 'pencilcase', '#43a047') },
+  { text: 'Lisa has got a blue schoolbag.', answer: 'false', why: 'Die Schultasche ist rot!',
+    pic: scene({ skin: SKIN.light, hair: '#7a4a24', style: 'pigtails', shirt: '#8e44ad' }, 'schoolbag', '#e53935') }
+]
+
+const list = document.getElementById('list')
+items.forEach((it) => {
+  const el = document.createElement('div')
+  el.className = 'card'
+  el.innerHTML = `${it.pic}<div><div class="txt">${it.text}</div>
+    <div class="btns"><button class="t">true ✔</button><button class="f">false ✘</button></div>
+    <div class="hint"></div></div>`
+  const [bt, bf] = el.querySelectorAll('button')
+  const hint = el.querySelector('.hint')
+  function pick(btn, val) {
+    if (el.classList.contains('ok')) return
+    if (val === it.answer) {
+      btn.classList.add('right'); el.classList.add('ok')
+      hint.textContent = it.why ? '👍 ' + it.why : '👍 Richtig!'
+    } else {
+      btn.classList.add('wrong'); setTimeout(() => btn.classList.remove('wrong'), 400)
+      hint.textContent = 'Schau nochmal genau auf die Farbe!'
+    }
+  }
+  bt.onclick = () => pick(bt, 'true')
+  bf.onclick = () => pick(bf, 'false')
+  list.appendChild(el)
+})
+</script>
+</body>
+</html>
