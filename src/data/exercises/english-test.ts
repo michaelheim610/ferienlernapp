@@ -1,5 +1,5 @@
 import type { Topic } from '../../lib/types'
-import { scene, SKIN } from '../../lib/pictures'
+import { scene, SKIN, bodyPic, monsterPic, weatherPic } from '../../lib/pictures'
 
 // ----------------------------------------------------------------------------
 // ENGLISH - Lernpfad fuer den Englisch-Test (Buchseiten 4-14).
@@ -711,16 +711,30 @@ export const englishTestTopics: Topic[] = [
       {
         id: 'etest-7-d',
         type: 'choice',
-        instruction: 'Read and tick: Welches Wort passt?',
+        instruction: 'Read and number: Worauf zeigt der rote Pfeil?',
         questions: [
-          { id: 'q1', text: '🦵 → {}', options: ['leg', 'arm'], answer: 'leg' },
-          { id: 'q2', text: '👂 → {}', options: ['eye', 'ear'], answer: 'ear' },
-          { id: 'q3', text: '✋ → {}', options: ['hand', 'head'], answer: 'hand' },
-          { id: 'q4', text: 'Knie → {}', options: ['knee', 'nose', 'toe'], answer: 'knee' },
-          { id: 'q5', text: 'Bauch → {}', options: ['tooth', 'tummy', 'toe'], answer: 'tummy' },
-          { id: 'q6', text: 'Schulter → {}', options: ['shoulder', 'finger', 'foot'], answer: 'shoulder' },
-          { id: 'q7', text: 'Zeh → {}', options: ['tooth', 'toe', 'tummy'], answer: 'toe' },
-          { id: 'q8', text: '🦶 → {}', options: ['foot', 'finger', 'mouth'], answer: 'foot' }
+          { id: 'q1', text: 'This is the {}.', pic: bodyPic('leg'), options: ['leg', 'arm', 'knee'], answer: 'leg' },
+          { id: 'q2', text: 'This is the {}.', pic: bodyPic('ear'), options: ['eye', 'ear', 'nose'], answer: 'ear' },
+          { id: 'q3', text: 'This is the {}.', pic: bodyPic('hand'), options: ['hand', 'head', 'foot'], answer: 'hand' },
+          { id: 'q4', text: 'This is the {}.', pic: bodyPic('knee'), options: ['knee', 'nose', 'toe'], answer: 'knee' },
+          { id: 'q5', text: 'This is the {}.', pic: bodyPic('tummy'), options: ['tooth', 'tummy', 'toe'], answer: 'tummy' },
+          { id: 'q6', text: 'This is the {}.', pic: bodyPic('shoulder'), options: ['shoulder', 'finger', 'arm'], answer: 'shoulder' },
+          { id: 'q7', text: 'This is the {}.', pic: bodyPic('toe'), options: ['tooth', 'toe', 'finger'], answer: 'toe' },
+          { id: 'q8', text: 'This is the {}.', pic: bodyPic('foot'), options: ['foot', 'finger', 'leg'], answer: 'foot' }
+        ]
+      },
+      {
+        id: 'etest-7-g',
+        type: 'choice',
+        instruction: 'Read and number – Runde 2: Worauf zeigt der Pfeil?',
+        questions: [
+          { id: 'q1', text: 'This is the {}.', pic: bodyPic('head'), options: ['head', 'hand', 'ear'], answer: 'head' },
+          { id: 'q2', text: 'This is the {}.', pic: bodyPic('eye'), options: ['ear', 'eye', 'mouth'], answer: 'eye' },
+          { id: 'q3', text: 'This is the {}.', pic: bodyPic('nose'), options: ['mouth', 'nose', 'knee'], answer: 'nose' },
+          { id: 'q4', text: 'This is the {}.', pic: bodyPic('mouth'), options: ['mouth', 'nose', 'shoulder'], answer: 'mouth' },
+          { id: 'q5', text: 'This is the {}.', pic: bodyPic('tooth'), options: ['toe', 'tummy', 'tooth'], answer: 'tooth' },
+          { id: 'q6', text: 'This is the {}.', pic: bodyPic('arm'), options: ['arm', 'leg', 'hand'], answer: 'arm' },
+          { id: 'q7', text: 'This is the {}.', pic: bodyPic('finger'), options: ['foot', 'finger', 'toe'], answer: 'finger' }
         ]
       },
       {
@@ -750,6 +764,19 @@ export const englishTestTopics: Topic[] = [
           { id: 'p5', text: 'Schulter → {}', answer: 'shoulder' },
           { id: 'p6', text: 'Zeh → {}', answer: 'toe' },
           { id: 'p7', text: '👄 Mund → {}', answer: 'mouth' }
+        ]
+      },
+      {
+        id: 'etest-7-h',
+        type: 'fillText',
+        instruction: 'Profi – Write: Nur mit Bild! Wie heißt der Körperteil?',
+        problems: [
+          { id: 'p1', pic: bodyPic('shoulder'), text: '{}', answer: 'shoulder' },
+          { id: 'p2', pic: bodyPic('knee'), text: '{}', answer: 'knee' },
+          { id: 'p3', pic: bodyPic('tummy'), text: '{}', answer: 'tummy' },
+          { id: 'p4', pic: bodyPic('toe'), text: '{}', answer: 'toe' },
+          { id: 'p5', pic: bodyPic('finger'), text: '{}', answer: 'finger' },
+          { id: 'p6', pic: bodyPic('mouth'), text: '{}', answer: 'mouth' }
         ]
       }
     ]
@@ -789,6 +816,19 @@ export const englishTestTopics: Topic[] = [
         ]
       },
       {
+        id: 'etest-8-f',
+        type: 'choice',
+        instruction: 'Look and count: Wie viele hat das Monster?',
+        questions: [
+          { id: 'q1', text: 'The monster has got {} ears.', pic: monsterPic({ ears: 3, arms: 2, legs: 4, color: '#f5f5f5' }), options: ['two', 'three', 'four'], answer: 'three' },
+          { id: 'q2', text: 'The monster has got {} legs.', pic: monsterPic({ ears: 3, arms: 2, legs: 4, color: '#f5f5f5' }), options: ['four', 'fourteen', 'five'], answer: 'four' },
+          { id: 'q3', text: 'The monster has got {} eyes.', pic: monsterPic({ eyes: 5, ears: 1, teeth: 4, legs: 3, color: '#c39bff' }), options: ['five', 'four', 'nine'], answer: 'five' },
+          { id: 'q4', text: 'The monster has got {} teeth.', pic: monsterPic({ eyes: 5, ears: 1, teeth: 4, legs: 3, color: '#c39bff' }), options: ['three', 'four', 'two'], answer: 'four' },
+          { id: 'q5', text: 'The monster has got {} arms.', pic: monsterPic({ eyes: 2, legs: 2, arms: 4, color: '#ffd23f' }), options: ['two', 'six', 'four'], answer: 'four' },
+          { id: 'q6', text: 'The monster has got {} legs.', pic: monsterPic({ teeth: 2, arms: 2, fingers: 3, legs: 0, color: '#7ec8ff' }), options: ['no', 'one', 'two'], answer: 'no' }
+        ]
+      },
+      {
         id: 'etest-8-b',
         type: 'choice',
         instruction: 'Read and match: Welches Monster ist gemeint?',
@@ -797,6 +837,18 @@ export const englishTestTopics: Topic[] = [
           { id: 'q2', text: 'The monster has got two hands, two eyes and one nose. = {}', options: ['2 Hände, 2 Ohren, 1 Mund', '2 Hände, 2 Augen, 1 Nase', '2 Füße, 2 Augen, 1 Nase'], answer: '2 Hände, 2 Augen, 1 Nase' },
           { id: 'q3', text: 'The monster has got two teeth, six fingers and no legs. = {}', options: ['2 Zehen, 6 Finger, 0 Beine', '2 Zähne, 6 Finger, 0 Beine', '2 Zähne, 6 Finger, 2 Beine'], answer: '2 Zähne, 6 Finger, 0 Beine' },
           { id: 'q4', text: 'Funny’s monster has got two eyes, two legs and four arms. = {}', options: ['2 Augen, 2 Beine, 4 Arme', '2 Ohren, 2 Beine, 4 Arme', '4 Augen, 2 Beine, 2 Arme'], answer: '2 Augen, 2 Beine, 4 Arme' }
+        ]
+      },
+      {
+        id: 'etest-8-g',
+        type: 'choice',
+        instruction: 'Read and match: Passt der Satz zum Monster? true or false?',
+        questions: [
+          { id: 'q1', text: 'The monster has got three ears, two arms and four legs. {}', pic: monsterPic({ ears: 3, arms: 2, legs: 4, color: '#f5f5f5' }), options: ['true', 'false'], answer: 'true', explain: 'Drei Ohren, zwei Arme, vier Beine – passt!' },
+          { id: 'q2', text: 'The monster has got two teeth, six fingers and no legs. {}', pic: monsterPic({ teeth: 2, arms: 2, fingers: 3, legs: 0, color: '#7ec8ff' }), options: ['true', 'false'], answer: 'true', explain: '2 Hände × 3 Finger = six fingers, keine Beine.' },
+          { id: 'q3', text: 'The monster has got two eyes, two legs and four arms. {}', pic: monsterPic({ eyes: 3, legs: 2, arms: 4, color: '#ffd23f' }), options: ['true', 'false'], answer: 'false', explain: 'Das Monster hat drei Augen – nicht zwei!' },
+          { id: 'q4', text: 'The monster has got two hands, two eyes and one nose. {}', pic: monsterPic({ eyes: 2, noses: 1, arms: 2, fingers: 5, legs: 4, color: '#ff9aa2' }), options: ['true', 'false'], answer: 'true', explain: 'Zwei Hände, zwei Augen, eine Nase.' },
+          { id: 'q5', text: 'The monster has got one ear and four legs. {}', pic: monsterPic({ eyes: 5, ears: 1, teeth: 4, legs: 3, color: '#c39bff' }), options: ['true', 'false'], answer: 'false', explain: 'Es hat drei Beine – nicht vier!' }
         ]
       },
       {
@@ -828,11 +880,11 @@ export const englishTestTopics: Topic[] = [
       {
         id: 'etest-8-e',
         type: 'fillText',
-        instruction: 'Funny and me: Schreibe die Zahl als Wort!',
+        instruction: 'Funny and me: Zähle und schreibe die Zahl als Wort!',
         problems: [
-          { id: 'p1', text: 'My monster has got {} eyes. (3)', answer: 'three' },
-          { id: 'p2', text: 'My monster has got {} fingers. (6)', answer: 'six' },
-          { id: 'p3', text: 'and {} legs. (4)', answer: 'four' },
+          { id: 'p1', pic: monsterPic({ eyes: 3, ears: 2, legs: 2, color: '#8bd17c' }), text: 'My monster has got {} eyes.', answer: 'three' },
+          { id: 'p2', pic: monsterPic({ eyes: 2, arms: 2, fingers: 3, legs: 2, color: '#ffb36b' }), text: 'My monster has got {} fingers.', answer: 'six' },
+          { id: 'p3', pic: monsterPic({ eyes: 2, legs: 4, color: '#ff9aa2' }), text: 'and {} legs.', answer: 'four' },
           { id: 'p4', text: 'My monster has got {} teeth. (12)', answer: 'twelve' }
         ]
       }
@@ -892,6 +944,20 @@ export const englishTestTopics: Topic[] = [
         ]
       },
       {
+        id: 'etest-9-d',
+        type: 'choice',
+        instruction: 'What’s the weather like today? Schau aufs Bild!',
+        questions: [
+          { id: 'q1', text: 'Today it’s {}.', pic: weatherPic(['sunny']), options: ['sunny', 'snowy', 'stormy'], answer: 'sunny' },
+          { id: 'q2', text: 'Today it’s {}.', pic: weatherPic(['foggy']), options: ['frosty', 'foggy', 'windy'], answer: 'foggy' },
+          { id: 'q3', text: 'Today it’s {}.', pic: weatherPic(['stormy']), options: ['stormy', 'sunny', 'warm'], answer: 'stormy' },
+          { id: 'q4', text: 'Today it’s {}.', pic: weatherPic(['cold']), options: ['hot', 'cold', 'cloudy'], answer: 'cold' },
+          { id: 'q5', text: 'Today it’s {}.', pic: weatherPic(['sunny', 'hot']), options: ['hot', 'cold', 'foggy'], answer: 'hot' },
+          { id: 'q6', text: 'Today it’s {}.', pic: weatherPic(['frosty']), options: ['frosty', 'rainy', 'sunny'], answer: 'frosty' },
+          { id: 'q7', text: 'Wie fragt man nach dem Wetter? {}', options: ['What’s the weather like today?', 'How old are you?', 'What’s your name?'], answer: 'What’s the weather like today?' }
+        ]
+      },
+      {
         id: 'etest-9-c',
         type: 'connect',
         instruction: 'Read and match: Welcher Satz passt zum Bild?',
@@ -909,17 +975,26 @@ export const englishTestTopics: Topic[] = [
         ]
       },
       {
-        id: 'etest-9-d',
+        id: 'etest-9-g',
         type: 'choice',
-        instruction: 'What’s the weather like today? Tippe das passende Wort!',
+        instruction: 'Read and match: Welcher Satz passt zum Bild?',
         questions: [
-          { id: 'q1', text: '☀️ Today it’s {}.', options: ['sunny', 'snowy', 'stormy'], answer: 'sunny' },
-          { id: 'q2', text: '🌫️ Today it’s {}.', options: ['frosty', 'foggy', 'windy'], answer: 'foggy' },
-          { id: 'q3', text: '⛈️ Today it’s {}.', options: ['stormy', 'sunny', 'warm'], answer: 'stormy' },
-          { id: 'q4', text: '🥶 Today it’s {}.', options: ['hot', 'cold', 'cloudy'], answer: 'cold' },
-          { id: 'q5', text: '🥵 Today it’s {}.', options: ['hot', 'cold', 'foggy'], answer: 'hot' },
-          { id: 'q6', text: '🧊 Today it’s {}.', options: ['frosty', 'rainy', 'sunny'], answer: 'frosty' },
-          { id: 'q7', text: 'Wie fragt man nach dem Wetter? {}', options: ['What’s the weather like today?', 'How old are you?', 'What’s your name?'], answer: 'What’s the weather like today?' }
+          { id: 'q1', text: '{}', pic: weatherPic(['sunny', 'windy', 'warm']), options: ['It’s sunny, windy and warm.', 'It’s stormy and cold.', 'It’s foggy, rainy and hot.'], answer: 'It’s sunny, windy and warm.' },
+          { id: 'q2', text: '{}', pic: weatherPic(['stormy', 'cold']), options: ['It’s snowy, cloudy and frosty.', 'It’s stormy and cold.', 'It’s sunny, windy and warm.'], answer: 'It’s stormy and cold.' },
+          { id: 'q3', text: '{}', pic: weatherPic(['snowy', 'cloudy', 'frosty']), options: ['It’s foggy, rainy and hot.', 'It’s sunny, windy and warm.', 'It’s snowy, cloudy and frosty.'], answer: 'It’s snowy, cloudy and frosty.' },
+          { id: 'q4', text: '{}', pic: weatherPic(['foggy', 'rainy', 'hot']), options: ['It’s foggy, rainy and hot.', 'It’s stormy and cold.', 'It’s snowy, cloudy and frosty.'], answer: 'It’s foggy, rainy and hot.' }
+        ]
+      },
+      {
+        id: 'etest-9-h',
+        type: 'choice',
+        instruction: 'true or false? Passt der Satz zum Bild?',
+        questions: [
+          { id: 'q1', text: 'It’s rainy and cold. {}', pic: weatherPic(['rainy', 'cold']), options: ['true', 'false'], answer: 'true', explain: 'Regen und das Thermometer zeigt kalt.' },
+          { id: 'q2', text: 'It’s sunny and cold. {}', pic: weatherPic(['sunny', 'hot']), options: ['true', 'false'], answer: 'false', explain: 'Das Thermometer zeigt heiß – it’s hot!' },
+          { id: 'q3', text: 'It’s cloudy and windy. {}', pic: weatherPic(['cloudy', 'windy']), options: ['true', 'false'], answer: 'true', explain: 'Wolken und Wind.' },
+          { id: 'q4', text: 'It’s snowy. {}', pic: weatherPic(['foggy']), options: ['true', 'false'], answer: 'false', explain: 'Das ist Nebel – it’s foggy!' },
+          { id: 'q5', text: 'It’s stormy and warm. {}', pic: weatherPic(['stormy', 'warm']), options: ['true', 'false'], answer: 'true', explain: 'Gewitter, Thermometer in der Mitte: warm.' }
         ]
       },
       {
@@ -927,12 +1002,12 @@ export const englishTestTopics: Topic[] = [
         type: 'fillText',
         instruction: 'Write: Schreibe das Wetter-Wort!',
         problems: [
-          { id: 'p1', text: '☀️ It’s {}.', answer: 'sunny' },
-          { id: 'p2', text: '☁️ It’s {}.', answer: 'cloudy' },
-          { id: 'p3', text: '🌧️ It’s {}.', answer: 'rainy' },
-          { id: 'p4', text: '🌨️ It’s {}.', answer: 'snowy' },
-          { id: 'p5', text: '💨 It’s {}.', answer: 'windy' },
-          { id: 'p6', text: '🌫️ It’s {}.', answer: 'foggy' }
+          { id: 'p1', pic: weatherPic(['sunny']), text: 'It’s {}.', answer: 'sunny' },
+          { id: 'p2', pic: weatherPic(['cloudy']), text: 'It’s {}.', answer: 'cloudy' },
+          { id: 'p3', pic: weatherPic(['rainy']), text: 'It’s {}.', answer: 'rainy' },
+          { id: 'p4', pic: weatherPic(['snowy']), text: 'It’s {}.', answer: 'snowy' },
+          { id: 'p5', pic: weatherPic(['windy']), text: 'It’s {}.', answer: 'windy' },
+          { id: 'p6', pic: weatherPic(['foggy']), text: 'It’s {}.', answer: 'foggy' }
         ]
       },
       {
@@ -940,12 +1015,12 @@ export const englishTestTopics: Topic[] = [
         type: 'fillText',
         instruction: 'Profi – Write: Schreibe das Wetter-Wort!',
         problems: [
-          { id: 'p1', text: '⛈️ It’s {}.', answer: 'stormy' },
-          { id: 'p2', text: '🧊 It’s {}.', answer: 'frosty' },
-          { id: 'p3', text: '🥵 It’s {}.', answer: 'hot' },
-          { id: 'p4', text: '🌡️ It’s {}.', answer: 'warm' },
-          { id: 'p5', text: '🥶 It’s {}.', answer: 'cold' },
-          { id: 'p6', text: '☀️💨 Today it’s sunny and {}.', answer: 'windy' }
+          { id: 'p1', pic: weatherPic(['stormy']), text: 'It’s {}.', answer: 'stormy' },
+          { id: 'p2', pic: weatherPic(['frosty']), text: 'It’s {}.', answer: 'frosty' },
+          { id: 'p3', pic: weatherPic(['hot']), text: 'It’s {}.', answer: 'hot' },
+          { id: 'p4', pic: weatherPic(['warm']), text: 'It’s {}.', answer: 'warm' },
+          { id: 'p5', pic: weatherPic(['cold']), text: 'It’s {}.', answer: 'cold' },
+          { id: 'p6', pic: weatherPic(['sunny', 'windy']), text: 'Today it’s sunny and {}.', answer: 'windy' }
         ]
       }
     ]

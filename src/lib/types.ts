@@ -60,7 +60,7 @@ export interface FillNumberExercise extends Base {
 }
 
 /* Wort/Woerter eintragen. answer kann mehrere gueltige Loesungen sein. */
-export interface TextProblem { id: string; text: string; answer: string | string[]; width?: number; swatch?: string }
+export interface TextProblem { id: string; text: string; answer: string | string[]; width?: number; swatch?: string; pic?: string }
 export interface FillTextExercise extends Base {
   type: 'fillText'
   problems: TextProblem[]

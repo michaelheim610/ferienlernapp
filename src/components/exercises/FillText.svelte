@@ -30,6 +30,7 @@
   {#each exercise.problems as p (p.id)}
     {@const parts = splitTemplate(p.text)}
     <div class="prob" class:done={correct[p.id]}>
+      {#if p.pic}<div class="pic">{@html p.pic}</div>{/if}
       {#if p.swatch}<span class="swatch" style="background:{p.swatch}"></span>{/if}
       {#each parts as part, i}
         <span class="txt">{part}</span>
@@ -70,6 +71,8 @@
     color: var(--ink);
   }
   .prob.done { background: #eafff2; }
+  .pic { flex-basis: 100%; display: flex; justify-content: center; }
+  .pic :global(svg) { display: block; width: 100%; max-width: 220px; height: auto; background: #f3efe2; border-radius: 14px; }
   .txt { white-space: pre; }
   .field { position: relative; display: inline-flex; align-items: center; }
   input {
