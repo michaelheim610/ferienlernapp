@@ -6,8 +6,14 @@ import { VitePWA } from 'vite-plugin-pwa'
 // Fuer lokale Entwicklung ('npm run dev') soll die base '/' sein.
 const base = process.env.NODE_ENV === 'production' ? '/ferienlernapp/' : '/'
 
+// Build-Zeitpunkt (deutsche Zeit) als sichtbare Versionsnummer in der App.
+const buildStamp = new Date().toLocaleString('de-DE', {
+  timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+})
+
 export default defineConfig({
   base,
+  define: { __APP_VERSION__: JSON.stringify(buildStamp) },
   plugins: [
     svelte(),
     VitePWA({

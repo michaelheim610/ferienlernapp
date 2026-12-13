@@ -85,9 +85,11 @@
       <button class="extra-btn class" on:click={goLeaderboard}>🏆 Klassen-Sterne</button>
     {/if}
   </div>
+  <p class="app-version">Version {__APP_VERSION__}</p>
 </div>
 
 <style>
+  .app-version { text-align: center; color: rgba(255, 255, 255, 0.55); font-size: 0.8rem; font-weight: 700; margin: 18px 0 4px; }
   .home { align-items: stretch; }
   .profile-chip {
     display: inline-flex;
